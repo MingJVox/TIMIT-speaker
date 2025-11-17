@@ -19,11 +19,11 @@ def visualize_clustering_interactive(all_means, cluster_labels, speaker_ids,
     - Phoneme Purity
     - Cluster Type
     """
-    # PCA 降维
+     
     pca = PCA(n_components=2)
     means_2d = pca.fit_transform(all_means)
     
-    # 准备数据框
+    
     df = pd.DataFrame({
         'PC1': means_2d[:, 0],
         'PC2': means_2d[:, 1],
@@ -32,7 +32,7 @@ def visualize_clustering_interactive(all_means, cluster_labels, speaker_ids,
         'Phoneme': component_phonemes
     })
     
-    # 添加聚类统计信息
+  
     cluster_info = {}
     for _, row in cluster_df.iterrows():
         cid = row['cluster_id']
@@ -82,7 +82,7 @@ def visualize_clustering_interactive(all_means, cluster_labels, speaker_ids,
         hovermode='closest'
     )
     
-    # 保存为 HTML（可在浏览器打开）
+    
     fig.write_html(save_path)
     print(f"✅ Interactive PCA visualization saved: {save_path}")
     print(f"   Open in browser: file://{save_path}")
@@ -95,7 +95,7 @@ def visualize_clustering_interactive_advanced(all_means, cluster_labels, speaker
     pca = PCA(n_components=2)
     means_2d = pca.fit_transform(all_means)
     
-    # 准备数据
+  
     df = pd.DataFrame({
         'PC1': means_2d[:, 0],
         'PC2': means_2d[:, 1],
@@ -121,7 +121,7 @@ def visualize_clustering_interactive_advanced(all_means, cluster_labels, speaker
     df['N_Speakers'] = df['Cluster_ID'].map(lambda x: cluster_info[x]['n_speakers'])
     df['N_Components'] = df['Cluster_ID'].map(lambda x: cluster_info[x]['n_components'])
     
-    # 创建图表
+ 
     fig = go.Figure()
     
     # 为每个聚类添加一个 trace（可以单独控制显示/隐藏）
