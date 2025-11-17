@@ -2,8 +2,6 @@ import os
 
 DATA_ROOT = "/path/to/TIMIT/data/TRAIN"  # Update this path
 
-# 输出目录（也改到 /data/minjin/TIMIT）
-
 PROJECT_ROOT = "/path/to/project"  # Update this path
 
 FEATURE_OUTPUT = os.path.join(PROJECT_ROOT, "features")
@@ -42,6 +40,5 @@ TEST_N_SPEAKERS = 10
 import os
 
 def create_directories():
-    # 确保这里缩进是4个空格，且没有混用制表符
     for dir_path in [FEATURE_OUTPUT, GMM_OUTPUT, ANALYSIS_OUTPUT, TEST_OUTPUT]:
         os.makedirs(dir_path, exist_ok=True)
