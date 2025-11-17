@@ -1,0 +1,55 @@
+# Virtual environment
+gmm_env/
+venv/
+env/
+*.egg-info/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Data and intermediate results (too large)
+TIMIT_data/
+TIMIT_data
+features/
+speaker_gmms/
+test_results/
+logs/
+
+# Analysis results (too large, keep examples separately)
+analysis_results/
+
+# SLURM logs
+slurm-*.out
+*.err
+
+# Pickle files
+*.pkl
+
+# IDE and editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+.AppleDouble
+.LSOverride
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# PyCharm
+.idea/
+
+# Temporary files
+*.tmp
+*.bak
+*.log
